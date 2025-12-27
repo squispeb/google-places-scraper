@@ -1,0 +1,49 @@
+# New York City Restaurants Configuration
+# Example configuration for scraping restaurants in NYC
+
+name: "NYC Restaurants"
+
+api:
+  version: "classic"
+
+search:
+  query: "restaurant"
+  types: ["restaurant", "meal_takeaway"]
+  radius: 2000
+  max_places: 150
+
+locations:
+  # Manhattan
+  - name: "Times Square"
+    lat: 40.7580
+    lng: -73.9855
+  - name: "Central Park South"
+    lat: 40.7649
+    lng: -73.9763
+  - name: "SoHo"
+    lat: 40.7233
+    lng: -74.0030
+  - name: "East Village"
+    lat: 40.7264
+    lng: -73.9818
+  - name: "Upper West Side"
+    lat: 40.7870
+    lng: -73.9754
+  
+  # Brooklyn
+  - name: "Williamsburg"
+    lat: 40.7081
+    lng: -73.9571
+  - name: "DUMBO"
+    lat: 40.7033
+    lng: -73.9903
+
+rate_limits:
+  delay_between_searches: 0.5
+  delay_between_details: 0.3
+
+export:
+  formats: ["csv", "json"]
+  directory: "./output/nyc_restaurants"
+  deduplicate: true
+  include_timestamp: true

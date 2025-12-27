@@ -1,0 +1,47 @@
+# Paris Hotels Configuration
+# Example configuration for scraping hotels in Paris
+
+name: "Paris Hotels"
+
+api:
+  version: "classic"
+
+search:
+  query: "hotel"
+  types: ["lodging", "hotel"]
+  radius: 2500
+  max_places: 100
+
+locations:
+  # Central Paris
+  - name: "Eiffel Tower"
+    lat: 48.8584
+    lng: 2.2945
+  - name: "Champs-Élysées"
+    lat: 48.8698
+    lng: 2.3078
+  - name: "Louvre"
+    lat: 48.8606
+    lng: 2.3376
+  - name: "Notre-Dame"
+    lat: 48.8530
+    lng: 2.3499
+  - name: "Montmartre"
+    lat: 48.8867
+    lng: 2.3431
+  - name: "Le Marais"
+    lat: 48.8566
+    lng: 2.3622
+  - name: "Saint-Germain-des-Prés"
+    lat: 48.8539
+    lng: 2.3338
+
+rate_limits:
+  delay_between_searches: 0.6
+  delay_between_details: 0.3
+
+export:
+  formats: ["csv", "json"]
+  directory: "./output/paris_hotels"
+  deduplicate: true
+  include_timestamp: true

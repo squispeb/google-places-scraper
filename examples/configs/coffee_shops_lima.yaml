@@ -1,0 +1,55 @@
+# Lima Coffee Shops Configuration
+# Example configuration for scraping coffee shops in Lima, Peru
+
+name: "Lima Coffee Shops"
+
+api:
+  version: "classic"  # Use "v1" for the new Places API
+
+search:
+  query: "cafetería cafe café"
+  types: ["cafe"]
+  radius: 1500
+  max_places: 200
+
+locations:
+  # Miraflores district
+  - name: "Parque Kennedy"
+    lat: -12.1211
+    lng: -77.0290
+  - name: "Larcomar"
+    lat: -12.1246
+    lng: -77.0301
+  - name: "Parque del Amor"
+    lat: -12.1192
+    lng: -77.0346
+  - name: "Parque Central de Miraflores"
+    lat: -12.1177
+    lng: -77.0305
+  - name: "Avenida José Pardo"
+    lat: -12.1270
+    lng: -77.0282
+  - name: "Calle de las Pizzas"
+    lat: -12.1207
+    lng: -77.0277
+  - name: "Malecón Cisneros"
+    lat: -12.1225
+    lng: -77.0322
+  
+  # Barranco district
+  - name: "Plaza de Armas Barranco"
+    lat: -12.1433
+    lng: -77.0228
+  - name: "Puente de los Suspiros"
+    lat: -12.1445
+    lng: -77.0212
+
+rate_limits:
+  delay_between_searches: 0.5
+  delay_between_details: 0.2
+
+export:
+  formats: ["csv", "json"]
+  directory: "./output/lima_coffee"
+  deduplicate: true
+  include_timestamp: true

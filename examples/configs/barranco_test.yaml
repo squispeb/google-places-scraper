@@ -1,0 +1,38 @@
+# Barranco Coffee Shops Test Configuration
+# Testing scraper with Barranco, Lima Metropolitana, Peru (ZIP: 15063)
+
+name: "Barranco Coffee Shops Test"
+
+api:
+  version: "classic"
+
+search:
+  query: "cafetería cafe café coffee"
+  types: ["cafe"]
+  radius: 1000
+  max_places: 20  # Small limit for testing
+
+locations:
+  # Central Barranco
+  - name: "Plaza de Armas Barranco"
+    lat: -12.1433
+    lng: -77.0228
+  - name: "Puente de los Suspiros"
+    lat: -12.1445
+    lng: -77.0212
+  - name: "Parque Municipal de Barranco"
+    lat: -12.1448
+    lng: -77.0241
+  - name: "Bajada de Baños"
+    lat: -12.1467
+    lng: -77.0205
+
+rate_limits:
+  delay_between_searches: 0.5
+  delay_between_details: 0.3
+
+export:
+  formats: ["csv", "json"]
+  directory: "./output/barranco_test"
+  deduplicate: true
+  include_timestamp: true
